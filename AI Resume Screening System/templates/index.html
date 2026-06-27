@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}
+AI Resume Screening System
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center align-items-center">
+
+    <div class="col-lg-10">
+
+        <div class="glass-card p-5">
+
+            <div class="text-center mb-5">
+
+                <i class="fa-solid fa-file-shield hero-icon"></i>
+
+                <h1 class="display-5 fw-bold mt-3">
+                    AI Resume Screening System
+                </h1>
+
+                <p class="lead text-light">
+                    Upload your resume, paste the job description,
+                    and receive an AI-powered compatibility report.
+                </p>
+
+            </div>
+
+            <form
+                action="{{ url_for('analyze') }}"
+                method="POST"
+                enctype="multipart/form-data">
+
+                <!-- Resume Upload -->
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+
+                        Resume (PDF or DOCX)
+
+                    </label>
+
+                    <div class="upload-box">
+
+                        <input
+                            type="file"
+                            name="resume"
+                            id="resume"
+                            class="form-control"
+                            accept=".pdf,.docx"
+                            required>
+
+                        <small class="text-light d-block mt-2">
+                            Supported formats:
+                            PDF, DOCX (Max 10 MB)
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <!-- Job Description -->
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+
+                        Job Description
+
+                    </label>
+
+                    <textarea
+                        name="job_description"
+                        rows="10"
+                        class="form-control"
+                        placeholder="Paste the complete job description here..."
+                        required></textarea>
+
+                </div>
+
+                <!-- Submit -->
+
+                <div class="text-center">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-lg px-5">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        Analyze Resume
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Features -->
+
+<div class="row mt-5 g-4">
+
+    <div class="col-md-4">
+
+        <div class="glass-card feature-card p-4 text-center">
+
+            <i class="fa-solid fa-file-pdf feature-icon"></i>
+
+            <h4 class="mt-3">
+                Resume Parsing
+            </h4>
+
+            <p>
+                Automatically extracts text from PDF and DOCX resumes.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="glass-card feature-card p-4 text-center">
+
+            <i class="fa-solid fa-brain feature-icon"></i>
+
+            <h4 class="mt-3">
+                AI Skill Matching
+            </h4>
+
+            <p>
+                Detects technical skills and compares them against the job description.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="glass-card feature-card p-4 text-center">
+
+            <i class="fa-solid fa-chart-column feature-icon"></i>
+
+            <h4 class="mt-3">
+                Compatibility Report
+            </h4>
+
+            <p>
+                View score, matched skills, missing skills and download a PDF report.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

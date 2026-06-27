@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}
+Analysis Report | AI Resume Screening
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            <!-- Header -->
+
+            <div class="glass-card p-5 mb-4">
+
+                <div class="text-center">
+
+                    <i class="fa-solid fa-chart-pie hero-icon mb-3"></i>
+
+                    <h1 class="fw-bold">
+
+                        Resume Analysis Report
+
+                    </h1>
+
+                    <p class="text-light">
+
+                        AI-powered compatibility analysis completed successfully.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Score -->
+
+            <div class="glass-card p-5 mb-4">
+
+                <div class="text-center">
+
+                    <h5 class="mb-4">
+
+                        Compatibility Score
+
+                    </h5>
+
+                    {% if score >= 85 %}
+
+                        {% set color = "success" %}
+
+                    {% elif score >= 70 %}
+
+                        {% set color = "primary" %}
+
+                    {% elif score >= 50 %}
+
+                        {% set color = "warning" %}
+
+                    {% else %}
+
+                        {% set color = "danger" %}
+
+                    {% endif %}
+
+                    <div class="display-1 fw-bold text-{{ color }}">
+
+                        {{ "%.2f"|format(score) }}%
+
+                    </div>
+
+                    <div class="progress mt-4">
+
+                        <div
+    class="progress-bar bg-{{ color }}"
+    role="progressbar"
+    data-score="{{ score }}"
+    aria-valuenow="{{ score }}"
+    aria-valuemin="0"
+    aria-valuemax="100">
+</div>
+
+</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Skills -->
+
+            <div class="row">
+
+                <!-- Matched -->
+
+                <div class="col-lg-6 mb-4">
+
+                    <div class="glass-card p-4 h-100">
+
+                        <h3 class="mb-4">
+
+                            <i class="fa-solid fa-circle-check text-success"></i>
+
+                            Matched Skills
+
+                        </h3>
+
+                        {% if matched %}
+
+                            {% for skill in matched %}
+
+                                <span class="badge bg-success m-1 p-2">
+
+                                    {{ skill }}
+
+                                </span>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <p class="text-light">
+
+                                No matched skills found.
+
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <!-- Missing -->
+
+                <div class="col-lg-6 mb-4">
+
+                    <div class="glass-card p-4 h-100">
+
+                        <h3 class="mb-4">
+
+                            <i class="fa-solid fa-circle-xmark text-danger"></i>
+
+                            Missing Skills
+
+                        </h3>
+
+                        {% if missing %}
+
+                            {% for skill in missing %}
+
+                                <span class="badge bg-danger m-1 p-2">
+
+                                    {{ skill }}
+
+                                </span>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <p class="text-light">
+
+                                No missing skills detected.
+
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- AI Suggestions -->
+
+            <div class="glass-card p-4 mb-4">
+
+                <h3>
+
+                    <i class="fa-solid fa-robot"></i>
+
+                    AI Suggestions
+
+                </h3>
+
+                <hr>
+
+                <pre class="ai-suggestion">
+
+{{ suggestions }}
+
+                </pre>
+
+            </div>
+
+            <!-- Actions -->
+
+            <div class="glass-card p-4">
+
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+
+                    <a
+                        href="{{ url_for('download_report', resume_id=resume_id) }}"
+                        class="btn btn-success btn-lg">
+
+                        <i class="fa-solid fa-file-pdf"></i>
+
+                        Download PDF Report
+
+                    </a>
+
+                    <a
+                        href="{{ url_for('index') }}"
+                        class="btn btn-primary btn-lg">
+
+                        <i class="fa-solid fa-arrow-rotate-left"></i>
+
+                        Analyze Another Resume
+
+                    </a>
+
+                    <a
+                        href="{{ url_for('dashboard') }}"
+                        class="btn btn-outline-light btn-lg">
+
+                        <i class="fa-solid fa-table"></i>
+
+                        Dashboard
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
